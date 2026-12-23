@@ -2,7 +2,7 @@
   "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
   "format": 1,
   "id": "icimizdeki-sahte",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "tr": "İçimizdeki Sahte",
     "en": "One of Us Is Faking"

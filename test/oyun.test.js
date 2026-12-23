@@ -44,3 +44,7 @@ test('oda sahibi değişince puanlar kalır, tur baştan dağıtılır', () => {
 test('botlarla oyun sonuna kadar gider, sahte ne hep yakalanır ne hep kaçar', () => {
   for (const mod of FS.MODES) { let y = 0, n = 0; for (let s = 1; s <= 9; s++) { const M = masa({ mod, bot: 5, tur: 3 }, s * 17, ['a']); let goruldu = 0; const eski = M.G.o.pub; M.G.o.pub = (S) => { eski(S); assert.ok(JSON.stringify(S).length < 6000); if (S.ph === 'puan' && S.n !== goruldu) { goruldu = S.n; n++; if (S.res.f.includes(S.res.out)) y++; } }; assert.ok(M.kadar('son', 1500), mod); assert.equal(goruldu, 3); } assert.ok(y / n > 0.1 && y / n < 0.9, `${mod} ${y}/${n}`); }
 });
+test('disabled yalnız doğru değerde yazılır: oylama kartları 0 yüzünden kapanmaz', () => {
+  const eski = globalThis.document; globalThis.document = { createElement: () => ({ a: {}, setAttribute(k, v) { this.a[k] = v; } }) };
+  try { const { el } = require('../js/kit/core.js'); for (const v of [0, false, undefined, '']) assert.ok(!('disabled' in el('button', { disabled: v }).a)); assert.ok('disabled' in el('button', { disabled: true }).a); } finally { globalThis.document = eski; }
+});

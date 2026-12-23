@@ -29,7 +29,7 @@
     const n = document.createElement(tag);
     for (const k in attrs || {}) {
       const v = attrs[k];
-      if (v === undefined || v === null || v === false) continue;
+      if (v === undefined || v === null || v === false || (k === 'disabled' && !v)) continue; // disabled="0" da kapatır
       if (k === 'text') n.textContent = v;
       else if (k === 'class') n.className = v;
       else if (k === 'style') for (const s in v) { if (s[0] === '-') n.style.setProperty(s, v[s]); else n.style[s] = v[s]; }
