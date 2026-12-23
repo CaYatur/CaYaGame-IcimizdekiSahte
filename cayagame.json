@@ -1,0 +1,378 @@
+{
+  "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
+  "format": 1,
+  "id": "icimizdeki-sahte",
+  "version": "1.0.0",
+  "name": {
+    "tr": "İçimizdeki Sahte",
+    "en": "One of Us Is Faking"
+  },
+  "summary": {
+    "tr": "Herkes aynı kelimeyi çizer, biri kelimeyi bilmez. Çizimlere bakıp sahteyi bulduğunuz 1-8 kişilik blöf oyunu. Üç tür, botlar, tek telefonla elden ele.",
+    "en": "Everyone draws the same word, but one of you never got it. A drawing and bluffing game for 1-8 players: three modes, bots, and pass-the-phone play."
+  },
+  "descriptionFiles": {
+    "tr": "ABOUT.tr.md",
+    "en": "ABOUT.en.md"
+  },
+  "genre": "Parti",
+  "tags": [
+    "çizim",
+    "blöf",
+    "parti",
+    "arkadaşlarla",
+    "çok oyunculu",
+    "kelime",
+    "tek telefon"
+  ],
+  "languages": {
+    "default": "tr",
+    "supported": [
+      "tr",
+      "en"
+    ],
+    "files": "locales/{lang}.json"
+  },
+  "root": ".",
+  "entry": "index.html",
+  "multiplayer": {
+    "mode": "optional",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "publicRooms": true,
+    "privateRooms": true,
+    "quickJoin": true,
+    "lobby": "hub",
+    "chat": true,
+    "spectators": false,
+    "lateJoin": true,
+    "modes": [
+      {
+        "id": "sahte",
+        "name": {
+          "tr": "Sahteyi bul",
+          "en": "Find the fake"
+        },
+        "maxPlayers": 8
+      }
+    ]
+  },
+  "identity": {
+    "nameField": true,
+    "avatarField": true,
+    "defaultAvatar": "assets/img/avatar.png"
+  },
+  "leaderboards": [
+    {
+      "id": "points",
+      "name": {
+        "tr": "Toplam puan",
+        "en": "Total points"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "escapes",
+      "name": {
+        "tr": "Kaçış",
+        "en": "Escapes"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "catches",
+      "name": {
+        "tr": "Yakalama",
+        "en": "Catches"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "likes",
+      "name": {
+        "tr": "Beğeni",
+        "en": "Likes"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-round",
+      "name": {
+        "tr": "İlk tuval",
+        "en": "First canvas"
+      },
+      "description": {
+        "tr": "Bir turu bitir.",
+        "en": "Finish a round."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-catch",
+      "name": {
+        "tr": "Gözünden kaçmaz",
+        "en": "Sharp eye"
+      },
+      "description": {
+        "tr": "Sahteye oy ver.",
+        "en": "Vote for the fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-escape",
+      "name": {
+        "tr": "Çaktırmadan",
+        "en": "Smooth"
+      },
+      "description": {
+        "tr": "Sahteyken yakalanma.",
+        "en": "Get away with being the fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "guess-word",
+      "name": {
+        "tr": "Son anda",
+        "en": "At the last second"
+      },
+      "description": {
+        "tr": "Yakalandıktan sonra kelimeyi bil.",
+        "en": "Guess the word after being caught."
+      },
+      "hidden": false
+    },
+    {
+      "id": "no-votes",
+      "name": {
+        "tr": "Kusursuz taklit",
+        "en": "Perfect forgery"
+      },
+      "description": {
+        "tr": "Sahteyken hiç oy alma.",
+        "en": "Get no votes at all as the fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "admired",
+      "name": {
+        "tr": "Hayran kitlesi",
+        "en": "Fan club"
+      },
+      "description": {
+        "tr": "Bir turda 3 beğeni al.",
+        "en": "Get 3 likes in one round."
+      },
+      "hidden": false
+    },
+    {
+      "id": "nobody",
+      "name": {
+        "tr": "Kimse yok mu?",
+        "en": "Anybody there?"
+      },
+      "description": {
+        "tr": "Sahtesiz turu fark et.",
+        "en": "Spot a round with no fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "both-free",
+      "name": {
+        "tr": "Suç ortakları",
+        "en": "Partners in crime"
+      },
+      "description": {
+        "tr": "İki sahteli turda ikiniz de kurtulun.",
+        "en": "Escape together in a round with two fakes."
+      },
+      "hidden": false
+    },
+    {
+      "id": "similar",
+      "name": {
+        "tr": "Bilmeden",
+        "en": "Blissfully unaware"
+      },
+      "description": {
+        "tr": "Benzer kelimede farkında olmadan kurtul.",
+        "en": "Escape in Near miss without knowing you were the fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "one-line",
+      "name": {
+        "tr": "Tek çizgi yeter",
+        "en": "One line is enough"
+      },
+      "description": {
+        "tr": "Tek resimde sahteyken kurtul.",
+        "en": "Escape as the fake in One picture."
+      },
+      "hidden": false
+    },
+    {
+      "id": "streak",
+      "name": {
+        "tr": "Yalan makinesi",
+        "en": "Lie detector"
+      },
+      "description": {
+        "tr": "Art arda üç sahte yakala.",
+        "en": "Catch three fakes in a row."
+      },
+      "hidden": false
+    },
+    {
+      "id": "winner",
+      "name": {
+        "tr": "Sergi birincisi",
+        "en": "Best in show"
+      },
+      "description": {
+        "tr": "Bir oyunu kazan.",
+        "en": "Win a game."
+      },
+      "hidden": false
+    },
+    {
+      "id": "online",
+      "name": {
+        "tr": "Atölye açıldı",
+        "en": "Open studio"
+      },
+      "description": {
+        "tr": "Çevrimiçi odada en az 3 kişi oyun bitirin.",
+        "en": "Finish an online game with at least 3 people."
+      },
+      "hidden": false
+    },
+    {
+      "id": "star",
+      "name": {
+        "tr": "Yıldız ressam",
+        "en": "Star artist"
+      },
+      "description": {
+        "tr": "Tizemi ya da Kovaru ile kazan.",
+        "en": "Win a game as Tizemi or Kovaru."
+      },
+      "hidden": false
+    },
+    {
+      "id": "pass",
+      "name": {
+        "tr": "Elden ele",
+        "en": "Pass it on"
+      },
+      "description": {
+        "tr": "Tek telefonda bir tur oynayın.",
+        "en": "Play a round on a single phone."
+      },
+      "hidden": false
+    },
+    {
+      "id": "escapes-10",
+      "name": {
+        "tr": "Usta sahtekâr",
+        "en": "Master forger"
+      },
+      "description": {
+        "tr": "10 kez yakalanmadan kurtul.",
+        "en": "Escape 10 times as the fake."
+      },
+      "hidden": false
+    },
+    {
+      "id": "catches-25",
+      "name": {
+        "tr": "Başmüfettiş",
+        "en": "Chief inspector"
+      },
+      "description": {
+        "tr": "25 sahte yakala.",
+        "en": "Catch 25 fakes."
+      },
+      "hidden": false
+    },
+    {
+      "id": "rounds-50",
+      "name": {
+        "tr": "Eskiz defteri",
+        "en": "Sketchbook"
+      },
+      "description": {
+        "tr": "50 tur oyna.",
+        "en": "Play 50 rounds."
+      },
+      "hidden": false
+    }
+  ],
+  "cloudSave": true,
+  "media": {
+    "icon": "assets/img/icon-512.png",
+    "cover": "assets/img/cover.webp",
+    "screenshots": [
+      "assets/img/shot-1.webp",
+      "assets/img/shot-2.webp",
+      "assets/img/shot-3.webp",
+      "assets/img/shot-4.webp"
+    ],
+    "accent": "#dc2626"
+  },
+  "display": {
+    "orientation": "any",
+    "background": "#0b0b0d"
+  },
+  "input": [
+    "keyboard",
+    "mouse",
+    "touch"
+  ],
+  "permissions": [
+    "fullscreen"
+  ],
+  "ageRating": "everyone",
+  "credits": [
+    {
+      "name": "Çağan Turgut (CaYaDev)",
+      "role": {
+        "tr": "Yapım",
+        "en": "Made by"
+      },
+      "url": "https://cayadev.com"
+    },
+    {
+      "name": "Geist (Vercel, SIL OFL 1.1)",
+      "role": {
+        "tr": "Yazı tipi",
+        "en": "Typeface"
+      },
+      "url": "https://vercel.com/font"
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/CaYatur/CaYaGame-IcimizdekiSahte",
+  "releaseNotes": {
+    "tr": "İlk sürüm: üç oyun türü, 172 kelime, botlar, 8 kişilik odalar ve tek telefonla elden ele oyun.",
+    "en": "First release: three modes, 172 words, bots, rooms for 8 and pass-the-phone play."
+  }
+}
